@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windowlight – You are not alone</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#F2F4F9;--s:#fff;--ink:#14203B;--mut:#566280;--ln:#DCE1EC;--warn:#FFF1D6;--wi:#4A3500;--aib:#E1F2F0;--ai:#17625B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1022;--s:#131C3A;--ink:#E9EEFB;--mut:#9AA8CB;--ln:#263259;--warn:#3A2F12;--wi:#F6E3B0;--aib:#12332F;--ai:#7FD6CC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1022;--s:#131C3A;--ink:#E9EEFB;--mut:#9AA8CB;--ln:#263259;--warn:#3A2F12;--wi:#F6E3B0;--aib:#12332F;--ai:#7FD6CC;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 16px 56px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:26px;margin-bottom:10px}h3{font-size:20px}
+p{margin:0 0 10px;max-width:66ch}.mut{color:var(--mut)}
+.hero{background:#0E1530;color:#F4F6FF;border-radius:24px;padding:28px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(40px,8vw,68px);font-weight:800;letter-spacing:-.02em}
+.hero .tag{font-size:21px;font-weight:700;color:#FFC857;margin:8px 0 10px}
+.hero p{color:#B7C2E6}
+.sky{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.sw{aspect-ratio:3/4;border-radius:3px;background:#1D2958;display:block}
+.sw.on{background:#FFC857;box-shadow:0 0 14px #FFC85799}
+.sw.me{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 22px #FFC857}
+@media (prefers-reduced-motion:no-preference){.sw{animation:lit .7s both;animation-delay:calc(var(--i)*28ms)}@keyframes lit{from{opacity:0}}}
+@media (max-width:640px){.hero{grid-template-columns:1fr;padding:20px}}
+.crisis{background:var(--warn);color:var(--wi);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:15px}
+.crisis a{color:inherit;font-weight:700}
+nav{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--s);color:var(--ink);padding:9px 15px}
+button:hover{border-color:#FFC857}
+button.pri,nav button.act{background:#FFC857;color:#2A1E00;border-color:#FFC857;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #FFC857;outline-offset:2px}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:18px;margin-bottom:14px}
+.ai-card{border-color:var(--ai)}
+.badge{display:inline-block;background:var(--aib);color:var(--ai);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;margin-bottom:6px}
+.mini{display:flex;gap:4px;margin:10px 0}.mini .sw{width:16px;aspect-ratio:3/4}
+.mini .sw{background:var(--ln)}.mini .sw.on{background:#FFC857;box-shadow:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input,textarea{font:inherit;width:100%;padding:11px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.post{border-top:1px solid var(--ln);padding:12px 0}.post:first-of-type{border-top:0}
+.by{font-weight:700;font-size:15px}.meta{font-size:14px;color:var(--mut)}
+.flag{background:var(--warn);color:var(--wi);border-radius:6px;padding:1px 8px;font-size:13px}
+.res{font:800 30px "Bricolage Grotesque",system-ui,sans-serif}
+ul.plan{margin:6px 0 12px;padding-left:20px}
+.foot{font-size:14px;color:var(--mut);margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div><h1>Windowlight</h1><div class="tag">You are not alone.</div><p>Small circles for people who have lost a job, anywhere in the world. Find the right circle, share what helps, and see that other windows are lit too.</p></div>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+</header>
+<div class="crisis" role="note"><span id="helpTxt"></span> <label>Your country: <select id="ctry" onchange="setCountry(this.value)" aria-label="Your country" style="font:inherit;padding:2px 6px;border-radius:6px"></select></label></div>
+<div id="app"></div>
+<p class="foot">AI help is always labeled and never replaces people or crisis lines. Adults only (18+). No sales pitches or investment advice. Prototype: your data stays in this browser.</p>
+</main>
+<script>
+var KEY="windowlight-v2",AI=null,notice="";
+var seed=function(){return{handle:"",view:"home",open:null,circles:[
+{id:1,name:"Starting over after a layoff",desc:"Open to anyone, from any job or country, just beginning to work out what’s next.",seats:["river","oak","finch","maple","wren"],posts:[
+{id:1,by:"river",text:"Week three of searching. The hardest part is explaining the gap to family. How did you tell yours?",t:"2d ago"},
+{id:2,by:"oak",text:"A fixed daily routine and one coffee call with an old colleague each week helped me most.",t:"1d ago"}]},
+{id:2,name:"Parents rebuilding after a layoff",desc:"Balancing the job search, money worries and talking to children.",seats:["birch","sage","lark","aspen","ivy","reed"],posts:[
+{id:3,by:"sage",text:"We told our kids plainly that I’m between jobs and that we have a plan. They took it better than I feared.",t:"3d ago"}]},
+{id:3,name:"Changing fields mid-career",desc:"People in their 40s and 50s moving into a new kind of work.",seats:["cedar","fern","moss"],posts:[]}]}};
+var S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
+if(!S)S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){var d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
+function go(v,id){S.view=v;S.open=id||null;notice="";save();render()}
+function cur(){return S.circles.filter(function(x){return x.id===S.open})[0]}
+function mini(n){var h="";for(var i=0;i<8;i++)h+='<i class="sw'+(i<n?" on":"")+'"></i>';return'<div class="mini" aria-label="'+n+' of 8 seats taken">'+h+'</div>'}
+function sky(){var h="";for(var i=0;i<40;i++){var on=(i*7+3)%5<2;h+='<i class="sw'+((S.handle&&i===17)?" on me":on?" on":"")+'" style="--i:'+i+'"></i>'}document.getElementById("sky").innerHTML=h}
+var HELP={US:{n:"United States",t:"call or text 988"},CA:{n:"Canada",t:"call or text 988"},GB:{n:"United Kingdom and Ireland",t:"call Samaritans on 116 123"},AU:{n:"Australia",t:"call Lifeline on 13 11 14"},HU:{n:"Hungary",t:"call 116 123"},EU:{n:"Other EU country",t:"call 112 for emergencies"},XX:{n:"Another country",t:"contact your local emergency number"}};
+function helpLine(){var h=HELP[S.country||"XX"]||HELP.XX;return'If you are in crisis or thinking about ending your life, '+h.t+', or find more helplines at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.'}
+function setCountry(v){S.country=v;save();paintHelp()}
+function paintHelp(){var o="";for(var k in HELP)o+='<option value="'+k+'"'+((S.country||"XX")===k?" selected":"")+'>'+HELP[k].n+'</option>';document.getElementById("ctry").innerHTML=o;document.getElementById("helpTxt").innerHTML="Windowlight is peer support, not therapy or emergency care. "+helpLine()}
+var DISTRESS=/(suicid|kill myself|end it all|can.t go on|no way out|don.t want to (be here|live)|hopeless)/i;
+function render(){
+  paintHelp();sky();
+  var n=0;S.circles.forEach(function(c){c.posts.forEach(function(p){if(p.flagged&&!p.removed)n++})});
+  var T=[["home","Home"],["tools","Tools"],["mod","Moderation"+(n?" ("+n+")":"")]];
+  var h='<nav aria-label="Sections">'+T.map(function(t){return'<button class="'+((S.view===t[0]||(S.view==="circle"&&t[0]==="home"))?"act":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join("")+'</nav>';
+  if(!S.handle)h+='<div class="card"><h2>Pick an anonymous name</h2><p class="mut">No real name needed. Choose something that doesn’t identify you.</p><div class="row"><input id="hn" maxlength="20" placeholder="For example: harbor" aria-label="Anonymous name" style="max-width:260px"><button class="pri" onclick="setHandle()">Light my window</button></div></div>';
+  else if(S.view==="home")h+=vHome();else if(S.view==="circle")h+=vCircle();else if(S.view==="tools")h+=vTools();else h+=vMod();
+  document.getElementById("app").innerHTML=h;
+}
+function setHandle(){var v=document.getElementById("hn").value.trim();if(!v)return;S.handle=v;save();render()}
+function vHome(){
+  var h='<div class="card ai-card"><span class="badge">AI</span><h2>Find your circle</h2><p class="mut">Tell us in your own words what’s going on. We’ll suggest the best-fit circle and a simple plan for this week.</p><textarea id="ik" maxlength="600" aria-label="What is going on right now" placeholder="For example: I was laid off last month, I have two kids, and I’m not sure where to start."></textarea><div class="row" style="margin-top:10px"><button class="pri" onclick="intake()"'+(AI?'':' disabled')+'>Find my circle</button>'+(AI?'':'<span class="meta">AI is loading or unavailable in this view.</span>')+'</div><div id="ires" style="margin-top:12px" aria-live="polite"></div></div><h2>All circles</h2>';
+  S.circles.forEach(function(c){var mine=c.seats.indexOf(S.handle)>-1,full=c.seats.length>=8;
+    h+='<div class="card"><h3>'+esc(c.name)+'</h3><p class="mut" style="margin-top:6px">'+esc(c.desc)+'</p>'+mini(c.seats.length)+'<div class="row">'+(mine?'<button class="pri" onclick="go(\'circle\','+c.id+')">Open circle</button>':full?'<span class="mut">Circle is full</span>':'<button class="pri" onclick="join('+c.id+')">Join circle</button>')+'<span class="meta">'+c.seats.length+' of 8 seats taken</span></div></div>'});
+  return h;
+}
+function join(id){var c=S.circles.filter(function(x){return x.id===id})[0];if(c&&c.seats.length<8&&c.seats.indexOf(S.handle)<0)c.seats.push(S.handle);go("circle",id)}
+async function intake(){
+  var t=document.getElementById("ik").value.trim(),o=document.getElementById("ires");if(!t)return;
+  if(DISTRESS.test(t)){o.innerHTML='<div class="crisis" role="alert">Thank you for telling us. Please reach out to a person right now. '+helpLine()+'</div>';return}
+  o.textContent="Finding a circle for you…";
+  try{
+    var list=S.circles.map(function(c){return c.id+": "+c.name+" – "+c.desc}).join("\n");
+    var r=await AI.json('You help people who lost a job find a peer-support circle. You are not a therapist and give no medical, legal or investment advice. Circles:\n'+list+'\n\nThe person says: '+t+'\n\nReply as JSON only: {"circle":<id number>,"why":"one warm sentence","plan":["three short, concrete steps for this week"],"urgent":<true if they mention self-harm or hopelessness>}');
+    if(r.urgent){o.innerHTML='<div class="crisis" role="alert">Thank you for sharing this. Please reach out to a person right now. '+helpLine()+'</div>';return}
+    var c=S.circles.filter(function(x){return x.id===Number(r.circle)})[0]||S.circles[0];
+    o.innerHTML='<span class="badge">AI suggestion</span><p><b>'+esc(c.name)+'</b>. '+esc(r.why)+'</p><ul class="plan">'+(r.plan||[]).slice(0,3).map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul><button class="pri" onclick="join('+c.id+')">Join this circle</button>';
+  }catch(e){o.textContent="Couldn’t reach the assistant. You can still pick a circle below."}
+}
+function vCircle(){
+  var c=cur(),h='<button onclick="go(\'home\')">Back to circles</button><h2 style="margin:14px 0 0">'+esc(c.name)+'</h2>'+mini(c.seats.length)+'<p class="meta">Members: '+c.seats.map(esc).join(", ")+'</p>';
+  if(notice)h+='<div class="crisis" role="alert">'+notice+'</div>';
+  h+='<div class="card ai-card"><span class="badge">AI host assistant</span><div class="row"><button onclick="starter()"'+(AI?'':' disabled')+'>Suggest a conversation starter</button><button onclick="catchUp()"'+(AI?'':' disabled')+'>Catch me up</button></div><p id="aiout" class="mut" style="margin:10px 0 0;white-space:pre-wrap" aria-live="polite"></p></div>';
+  h+='<div class="card"><label for="pt" class="by">Share with the circle</label><textarea id="pt" maxlength="800" placeholder="What’s on your mind, or what helped you this week?"></textarea><div style="margin-top:8px"><button class="pri" onclick="post()">Post</button></div></div><div class="card">';
+  var v=c.posts.filter(function(p){return !p.removed});
+  if(!v.length)h+='<p class="mut">No posts yet. Start with a short hello.</p>';
+  v.slice().reverse().forEach(function(p){h+='<div class="post"><div class="by">'+esc(p.by)+' <span class="meta">'+esc(p.t)+'</span></div><p>'+esc(p.text)+'</p><button onclick="report('+p.id+')">'+(p.flagged?"Reported":"Report")+'</button></div>'});
+  return h+'</div>';
+}
+async function starter(){var c=cur();try{await AI('Write one gentle, open question (maximum two sentences) to start this week’s conversation in a peer-support circle called "'+c.name+'" for people after a job loss. No advice, no clichés.',{onText:function(r){var t=document.getElementById("pt");if(t)t.value=r.text}})}catch(e){document.getElementById("aiout").textContent="Couldn’t reach the assistant. Try again."}}
+async function catchUp(){
+  var c=cur(),o=document.getElementById("aiout"),p=c.posts.filter(function(x){return !x.removed}).slice(-15).map(function(x){return x.by+": "+x.text}).join("\n");
+  if(!p){o.textContent="No posts yet to summarize.";return}
+  o.textContent="Reading the thread…";
+  try{await AI('Summarize this peer-support thread in three short lines: the main worries, what helped, and one gentle question to continue. Plain words, no advice beyond what members said.\n\n'+p,{onText:function(r){o.textContent=r.text}})}catch(e){o.textContent="Couldn’t reach the assistant. Try again."}
+}
+function post(){
+  var t=document.getElementById("pt").value.trim();if(!t)return;
+  var c=cur(),d=DISTRESS.test(t),po={id:Date.now(),by:S.handle,text:t,t:"just now",flagged:d};
+  c.posts.push(po);
+  notice=d?'Thank you for sharing this. A moderator will check in. You don’t have to carry this alone. '+helpLine():"";
+  save();render();
+  if(AI)AI.json('Classify this post from a job-loss support community. Reply as JSON only: {"risk":"none" or "distress" or "scam" or "abuse"}\n\n'+t).then(function(r){
+    if(r&&r.risk&&r.risk!=="none"){po.flagged=true;po.ai=r.risk;if(r.risk==="distress")notice='Thank you for sharing this. A moderator will check in. You don’t have to carry this alone. '+helpLine();save();render()}
+  }).catch(function(){});
+}
+function report(pid){S.circles.forEach(function(c){c.posts.forEach(function(p){if(p.id===pid)p.flagged=true})});save();render()}
+function vTools(){return'<h2>Money runway</h2><div class="card"><p class="mut">How many months your savings cover your essential costs.</p><div class="row"><input id="sv" type="number" min="0" placeholder="Savings" aria-label="Savings" oninput="calc()" style="max-width:180px"><input id="ex" type="number" min="0" placeholder="Monthly essentials" aria-label="Monthly essential costs" oninput="calc()" style="max-width:220px"></div><p class="res" id="out" style="margin-top:10px">Enter both amounts</p></div>'}
+function calc(){var s=parseFloat(document.getElementById("sv").value),e=parseFloat(document.getElementById("ex").value),o=document.getElementById("out");o.textContent=(s>=0&&e>0)?(Math.floor(s/e*10)/10)+" months of runway":"Enter both amounts"}
+function vMod(){
+  var h='<h2>Moderation queue</h2><p class="mut">Reported posts, distress words and AI flags. A person reviews each one.</p>',n=0;
+  S.circles.forEach(function(c){c.posts.forEach(function(p){if(p.flagged&&!p.removed){n++;h+='<div class="card"><div class="by">'+esc(p.by)+' in '+esc(c.name)+(p.ai?' <span class="flag">AI flag: '+esc(p.ai)+'</span>':'')+'</div><p>'+esc(p.text)+'</p><div class="row"><button onclick="modAct('+p.id+',0)">Keep post</button><button onclick="modAct('+p.id+',1)">Remove post</button></div></div>'}})});
+  return h+(n?"":'<div class="card"><p class="mut">Nothing to review right now.</p></div>');
+}
+function modAct(pid,rm){S.circles.forEach(function(c){c.posts.forEach(function(p){if(p.id===pid){if(rm)p.removed=true;else p.flagged=false}})});save();render()}
+render();
+if(window.claude&&claude.use)claude.use("sample").then(function(s){AI=s;render()}).catch(function(){});
+</script>
+</body>
+</html>
