@@ -30,5 +30,5 @@ for r in R:
     shots.append(dict(f0=round(st/SR*FPS),f1=n,l=ls,s=s['s']))
   a=np.concatenate(buf);sf.write(f'{B}/v.wav',a,SR)
   h=SR//FPS;env=[float(round(min(1,np.sqrt((a[x:x+h]**2).mean())*5),2)) for x in range(0,len(a),h)]
-  T[r['id']]=dict(rule=r['rule'],mood=r['mood'],shots=shots,env=env);print(r['id'],len(a)/SR)
+  T[r['id']]=dict(tag=r.get('tag','TOWN RULE #%d'%r['id']),rule=r['rule'],mood=r['mood'],shots=shots,env=env);print(r['id'],len(a)/SR)
 json.dump(T,open(f'{B}/timing.json','w'))

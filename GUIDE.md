@@ -30,3 +30,13 @@ This branch is separate from the windowlight project: never touch `main`.
 3. `./build.sh NNN` in the background (6-10 minutes). It ends with DONE.
 4. Check the length is 30-50 seconds and size under 100 MB, and look at a few frames of the finished file.
 5. `./publish.sh NNN` prints a public link for the upload.
+
+## Seasons: change the content every 1-2 months
+`seasons.json` lists the seasons. Use the one whose dates include the publish day. If none does, start a new season before writing the episode:
+1. Look at how the channel's videos did (Windsor.ai, read only, account 313711): views, likes, comments, and how long people watch if available. With few views, don't read much into it.
+2. Choose a clearly different series, to your own liking: another storytelling idea, hook, place, lead character and colours. Not just new rules for the same town. Keep what worked.
+3. Add it to `seasons.json` (name, starts, ends 5-8 weeks later, idea, why). Build new characters, places and props in a new file such as `props-s2.js`; never break the old episodes.
+4. Season numbering: set `"tag"` in `script.json` for the small label at the top (up to 16 letters), for example "ODD JOBS #1". Episode folders keep counting up.
+5. Spend extra care on the first episode: preview it until it looks as good as season 1.
+
+What never changes: one channel for teens and adults, 30-50 second vertical cartoon, strong hook in the first 3 seconds, a twist, a moral at the centre, one true fact, a closing question, simple English, and all the content limits above. "The format" above describes season 1; in later seasons the season's own idea replaces the town and the girl.
