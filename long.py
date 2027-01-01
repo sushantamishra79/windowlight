@@ -14,7 +14,9 @@ for e in parts:
         ps=[sp.Popen(['node','render.mjs',e],env=env,stdout=sp.DEVNULL) for _ in range(2)];[p.wait() for p in ps]
         seg=sorted(glob.glob(d+'/segw/*.mp4'));assert len(seg)==len(s['shots']),(e,len(seg))
         open(d+'/lw.txt','w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in seg))
-        sp.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',d+'/lw.txt','-i',d+'/m.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000','-c:v','copy','-c:a','pcm_s16le','-shortest',out+'.t.mkv'],check=True);os.rename(out+'.t.mkv',out)
+        sp.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',d+'/lw.txt','-i',d+'/m.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000','-c:v','copy','-c:a','pcm_s16le',out+'.t.mkv'],check=True)
+        sp.run(['ffmpeg','-y','-v','error','-i',out+'.t.mkv','-vn',d+'/chk.wav'],check=True);V=list(json.load(open(d+'/timing.json')).values())[0]['shots'][-1]['f1']/30;assert abs(dur(d+'/chk.wav')-V)<.05,(e,'sound',dur(d+'/chk.wav'),'picture',V)
+        os.rename(out+'.t.mkv',out)
         for x in seg: os.remove(x)
     ch.append(f"{int(t)//60}:{int(t)%60:02d} {s.get('chapter') or s['rule'].capitalize()}");t+=dur(out);files.append(out);print(e,'ok',flush=True)
 open(B+'/chapters.txt','w').write('\n'.join(ch))
@@ -24,3 +26,4 @@ c=['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',B+'/l.txt','-c:v','
 sp.run(c+['-pass','1','-an','-f','mp4','/dev/null'],check=True)
 sp.run(c+['-pass','2','-c:a','aac','-b:a','160k','-movflags','+faststart',f'{B}/{L}.mp4'],check=True)
 print('DONE',round(dur(f'{B}/{L}.mp4')),'s',os.path.getsize(f'{B}/{L}.mp4')//10**6,'MB',k,'kbit/s')
+a=B+'/chk.wav';sp.run(['ffmpeg','-y','-v','error','-i',f'{B}/{L}.mp4','-vn',a],check=True);print('sound',round(dur(a),2),'picture',round(t,2));assert abs(dur(a)-t)<.2,'SOUND AND PICTURE DIFFER'
