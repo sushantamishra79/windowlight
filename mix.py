@@ -40,7 +40,7 @@ def music(mood,D,turn):
   b=b[:n];f=int(.9*SR);b[int(D*SR)-f:int(D*SR)]*=np.linspace(1,.15,f);return b[:int(D*SR)]
 for id,r in T.items():
   v,_=sf.read(B+'/v.wav');v=resample_poly(v,2,1);N=r['shots'][-1]['f1'];n=int(N*SR/30);v=np.pad(v,(0,max(0,n-len(v))))[:n]
-  m=music(r['mood'],n/SR,r['shots'][-4]['f0']/30);m=np.pad(m,(0,max(0,n-len(m))))[:n]
+  m=music(r['mood'],n/SR,r['shots'][-min(4,len(r['shots']))]['f0']/30);m=np.pad(m,(0,max(0,n-len(m))))[:n]
   fx=np.zeros(n)
   for i,s in enumerate(r['shots']):
     a,b=s['f0']/30,s['f1']/30
