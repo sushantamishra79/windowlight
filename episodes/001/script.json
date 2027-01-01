@@ -1,0 +1,214 @@
+{
+ "rule": "LIES MAKE YOU TALLER",
+ "mood": "tender",
+ "title": "In this town, every lie makes you taller 😳 #shorts",
+ "shots": [
+  {
+   "l": [
+    [
+     "n",
+     "In this town, every lie makes you one inch taller."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.35
+    ],
+    [
+     "pop",
+     0.55
+    ],
+    [
+     "pop",
+     0.75
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "So the biggest liars? They run the place."
+    ],
+    [
+     "mayor",
+     "Trust me!"
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.05
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Me? I was the shortest kid in school."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.3
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Then one night, a storm hit. And the only shelter had a normal door."
+    ]
+   ],
+   "s": [
+    [
+     "thunder",
+     0.1
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "The giants couldn't fit. So I yelled:"
+    ],
+    [
+     "g",
+     "Tell the truth! It shrinks you!"
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.2
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "mayor",
+     "I never read the laws I signed!"
+    ],
+    [
+     "man",
+     "My girlfriend in Canada... isn't real!"
+    ]
+   ],
+   "s": [
+    [
+     "shrink",
+     0.4
+    ],
+    [
+     "shrink",
+     0.93
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "One by one, they got small enough to save. Except one."
+    ]
+   ],
+   "s": [
+    [
+     "shrink",
+     0.1
+    ],
+    [
+     "shrink",
+     0.3
+    ],
+    [
+     "thud",
+     0.8
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "My mom. The tallest person in town."
+    ]
+   ],
+   "s": [
+    [
+     "thunder",
+     0.5
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "g",
+     "Mom... what did you lie about?"
+    ],
+    [
+     "mom",
+     "Every day, you asked if I was okay. And I said... I'm fine."
+    ]
+   ],
+   "s": []
+  },
+  {
+   "l": [
+    [
+     "n",
+     "So she told me the truth. And she finally fit in my arms."
+    ]
+   ],
+   "s": [
+    [
+     "shrink",
+     0.15
+    ],
+    [
+     "ding",
+     0.7
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Studies suggest that just naming a feeling can make it smaller."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.2
+    ],
+    [
+     "shrink",
+     0.6
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "So... who in your life looks a little too tall today?"
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  }
+ ]
+}

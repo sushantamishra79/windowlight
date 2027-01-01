@@ -1,0 +1,219 @@
+{
+ "rule": "YOU CAN DELETE MISTAKES",
+ "mood": "bright",
+ "title": "In this town, you can delete your mistakes 🔴 #shorts",
+ "shots": [
+  {
+   "l": [
+    [
+     "n",
+     "In this town, everyone gets a button that deletes mistakes."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "click",
+     0.7
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Burn the toast? Click. Fail a test? Click."
+    ]
+   ],
+   "s": [
+    [
+     "click",
+     0.4
+    ],
+    [
+     "click",
+     0.9
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Fall off your bike? Click. Never happened."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.35
+    ],
+    [
+     "click",
+     0.55
+    ],
+    [
+     "rewind",
+     0.6
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Our town looked perfect. And nobody could do anything."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.75
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Because every time I deleted the fall, I deleted what it taught me."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.2
+    ],
+    [
+     "thud",
+     0.5
+    ],
+    [
+     "thud",
+     0.8
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Only one person could fix things. Old Miss Ada."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.6
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "I asked for her secret. She showed me her button. Covered in dust."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.65
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "ada",
+     "Nine hundred and twelve mistakes. I kept them all. That's not my shame, dear. That's my degree."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.85
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Here's the science: when you get something wrong, your brain pays extra attention. That's how it learns."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.35
+    ],
+    [
+     "ding",
+     0.6
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "So I threw my button away. And I fell forty-one times."
+    ]
+   ],
+   "s": [
+    [
+     "whoosh",
+     0.15
+    ],
+    [
+     "thud",
+     0.6
+    ],
+    [
+     "thud",
+     0.75
+    ],
+    [
+     "thud",
+     0.9
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Try number forty-two? I flew."
+    ]
+   ],
+   "s": [
+    [
+     "whoosh",
+     0.4
+    ],
+    [
+     "ding",
+     0.7
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Don't delete the fall. So... what did your last mistake teach you?"
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  }
+ ]
+}

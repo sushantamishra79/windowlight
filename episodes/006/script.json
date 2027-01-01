@@ -1,0 +1,225 @@
+{
+ "rule": "LATER PUTS A BOX ON YOUR BACK",
+ "mood": "tender",
+ "title": "In this town, every \"I'll do it later\" puts a box on your back 📦 #shorts",
+ "description": "Clean my room? Later. Homework? Later. Then I couldn't fit through my own door.\nThe heaviest box was the smallest task.\nWhat's in your box?",
+ "tags": [
+  "inthistown",
+  "story",
+  "animation",
+  "procrastination",
+  "lifelessons"
+ ],
+ "shots": [
+  {
+   "l": [
+    [
+     "n",
+     "In this town, every 'I'll do it later' puts a box on your back."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.4
+    ],
+    [
+     "thud",
+     0.6
+    ],
+    [
+     "thud",
+     0.8
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Clean my room? Later. Homework? Later. Easy."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.38
+    ],
+    [
+     "thud",
+     0.75
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "By Friday, I couldn't fit through my own door."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.55
+    ],
+    [
+     "thud",
+     0.75
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Grown-ups were worse. Mister Bell hadn't stood up since March."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.4
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "So I tried opening one. Reply to Mom. It took nine seconds."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "ding",
+     0.85
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "And the box was empty. It was only heavy because I carried it."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "shrink",
+     0.6
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "It's real, too. Unfinished things can keep popping back into your head and eating your focus."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "pop",
+     0.42
+    ],
+    [
+     "pop",
+     0.54
+    ],
+    [
+     "pop",
+     0.66
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "So I opened them all. Except the one at the very bottom."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "pop",
+     0.2
+    ],
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "thud",
+     0.75
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Say sorry to Leo. I'd carried that one for a whole year."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.1
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "g",
+     "Leo? I'm... really sorry."
+    ],
+    [
+     "max",
+     "I've been carrying the same box."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.9
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Later is always heavier than now. So... what's in your box?"
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.1
+    ],
+    [
+     "ding",
+     0.6
+    ]
+   ]
+  }
+ ]
+}

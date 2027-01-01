@@ -1,0 +1,204 @@
+{
+ "rule": "EVERYONE SEES YOUR FOLLOWERS",
+ "mood": "bright",
+ "title": "In this town, your followers float above your head 👀 #shorts",
+ "shots": [
+  {
+   "l": [
+    [
+     "n",
+     "In this town, your follower count floats above your head."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "pop",
+     0.42
+    ],
+    [
+     "pop",
+     0.54
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Max had two million. I had... three."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.2
+    ],
+    [
+     "pop",
+     0.8
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Everywhere he went, people followed. Filming."
+    ]
+   ],
+   "s": []
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Then one day, Max fell in a hole."
+    ]
+   ],
+   "s": [
+    [
+     "fall",
+     0.55
+    ],
+    [
+     "thud",
+     0.92
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "max",
+     "Help! Somebody!"
+    ],
+    [
+     "n",
+     "And the whole town... hit record."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.85
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "His number went up. Nobody's hand went down."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.15
+    ],
+    [
+     "pop",
+     0.25
+    ],
+    [
+     "pop",
+     0.35
+    ],
+    [
+     "thud",
+     0.8
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "It's called the bystander effect. The more people watching, the less each one feels it's their job."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "pop",
+     0.5
+    ],
+    [
+     "pop",
+     0.7
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "So I grabbed a rope. And my three followers grabbed me."
+    ]
+   ],
+   "s": [
+    [
+     "whoosh",
+     0.1
+    ],
+    [
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "When he climbed out, every number glitched. Now they only counted who would show up."
+    ]
+   ],
+   "s": [
+    [
+     "glitch",
+     0.3
+    ],
+    [
+     "ding",
+     0.85
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Max had four. He cried. It was the biggest number he'd ever had."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Followers watch. Friends show up. So... what's your real number?"
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  }
+ ]
+}

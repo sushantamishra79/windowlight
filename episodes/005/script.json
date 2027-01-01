@@ -1,0 +1,217 @@
+{
+ "rule": "THE MACHINE THINKS FOR YOU",
+ "mood": "mystery",
+ "title": "In this town, a machine thinks for you 🤖 #shorts",
+ "shots": [
+  {
+   "l": [
+    [
+     "n",
+     "In this town, nobody has to think. The Machine does it."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.1
+    ],
+    [
+     "hum",
+     0.4
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "What do I wear? Ask the Machine. Who do I like? Ask the Machine."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.35
+    ],
+    [
+     "ding",
+     0.85
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "I got straight A's. And I knew... nothing.",
+     "I got straight ayes. And I knew... nothing."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.15
+    ],
+    [
+     "thud",
+     0.8
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Then one morning, the Machine went dark."
+    ]
+   ],
+   "s": [
+    [
+     "power",
+     0.55
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Total panic. One man was stuck at a door for an hour. It said: pull."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.3
+    ],
+    [
+     "thud",
+     0.5
+    ],
+    [
+     "thud",
+     0.7
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "So I climbed inside to fix it. But it wasn't broken. It had switched itself off."
+    ]
+   ],
+   "s": [
+    [
+     "hum",
+     0.1
+    ],
+    [
+     "click",
+     0.8
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "mach",
+     "I have a million answers. I was waiting for one good question."
+    ]
+   ],
+   "s": [
+    [
+     "hum",
+     0.02
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "g",
+     "Okay... why is the sky blue?"
+    ],
+    [
+     "mach",
+     "What do you think?"
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.6
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "I guessed. I got it wrong. So we worked it out together."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "click",
+     0.35
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Blue light bounces around the air way more than red. So blue comes at you from everywhere."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "pop",
+     0.5
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Your brain's like a muscle. If something else does all the lifting, you never get strong."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.5
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Use AI to think further. Not to stop thinking. What did you last figure out yourself?",
+     "Use A.I. to think further. Not to stop thinking. What did you last figure out yourself?"
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  }
+ ]
+}

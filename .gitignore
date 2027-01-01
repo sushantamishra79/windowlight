@@ -1,0 +1,5 @@
+build
+tts
+node_modules
+*.mp4
+package-lock.json

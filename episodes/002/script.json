@@ -1,0 +1,201 @@
+{
+ "rule": "SCREEN TIME COSTS MEMORIES",
+ "mood": "tender",
+ "title": "In this town, screen time costs you memories 📱 #shorts",
+ "shots": [
+  {
+   "l": [
+    [
+     "n",
+     "In this town, you pay for screen time with your memories."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "whoosh",
+     0.6
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "One hour. One memory. Easy deal, right?"
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.1
+    ],
+    [
+     "ding",
+     0.4
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "I sold the boring ones first. A Tuesday. A sandwich."
+    ]
+   ],
+   "s": [
+    [
+     "whoosh",
+     0.5
+    ],
+    [
+     "whoosh",
+     0.8
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Then my tenth birthday. I didn't even notice."
+    ]
+   ],
+   "s": [
+    [
+     "whoosh",
+     0.45
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "One day, an old man sat next to me at the bus stop."
+    ]
+   ],
+   "s": []
+  },
+  {
+   "l": [
+    [
+     "n",
+     "He knew my name. My favorite song. How I like my toast."
+    ],
+    [
+     "g",
+     "Sorry... do I know you?"
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.05
+    ],
+    [
+     "pop",
+     0.25
+    ],
+    [
+     "pop",
+     0.48
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "gramps",
+     "You used to."
+    ]
+   ],
+   "s": []
+  },
+  {
+   "l": [
+    [
+     "n",
+     "It was us. He was my grandpa."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.05
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "And I had sold him for fourteen videos. I can't remember a single one."
+    ]
+   ],
+   "s": [
+    [
+     "whoosh",
+     0.3
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "So I put the phone down, and I said:"
+    ],
+    [
+     "g",
+     "Tell me about us."
+    ]
+   ],
+   "s": [
+    [
+     "thud",
+     0.25
+    ],
+    [
+     "ding",
+     0.8
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Three hours a day is forty-five days a year. Gone."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.3
+    ],
+    [
+     "thud",
+     0.85
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Your attention is your life. So... who are you spending it on?"
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  }
+ ]
+}
