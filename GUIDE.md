@@ -34,9 +34,13 @@ This branch is separate from the windowlight project: never touch `main`.
 ## Seasons: change the content every 1-2 months
 `seasons.json` lists the seasons. Use the one whose dates include the publish day. If none does, start a new season before writing the episode:
 1. Look at how the channel's videos did (Windsor.ai, read only, account 313711): views, likes, comments, and how long people watch if available. With few views, don't read much into it.
-2. Choose a clearly different series, to your own liking: another storytelling idea, hook, place, lead character and colours. Not just new rules for the same town. Keep what worked.
+2. Find what is trending NOW in short animated storytelling (season 1 rode the "In this town" trend). Search the web for trends from the last 4 weeks on YouTube Shorts, TikTok and Reels, and check at least two sources with dates. Pick one that is still growing, that this 3D builder can do well, and that can carry a moral. Then make our own version of it: clearly different from the last season in hook, place, lead character and colours. Keep what worked. If no trend fits, invent a series to your own liking.
+   - Borrow the format only (the opening line pattern, pacing, story shape). Never copy another creator's story, script, characters, voice, logo or music, or a known game, film or brand look.
+   - Skip trends built on real people, news, politics, shock, sexual content, dangerous challenges or making fun of a group.
 3. Add it to `seasons.json` (name, starts, ends 5-8 weeks later, idea, why). Build new characters, places and props in a new file such as `props-s2.js`; never break the old episodes.
 4. Season numbering: set `"tag"` in `script.json` for the small label at the top (up to 16 letters), for example "ODD JOBS #1". Episode folders keep counting up.
 5. Spend extra care on the first episode: preview it until it looks as good as season 1.
+
+**Trend check, every Monday's episode:** do one or two quick searches. If the current trend is clearly fading, or a much stronger fitting one is rising, you may end the season early: set its `ends` in `seasons.json` to the day before the next publish day and start the new one. Give every season at least 3 weeks, so viewers can get used to it. Write the trend, its sources and the date checked in the `why` field.
 
 What never changes: one channel for teens and adults, 30-50 second vertical cartoon, strong hook in the first 3 seconds, a twist, a moral at the centre, one true fact, a closing question, simple English, and all the content limits above. "The format" above describes season 1; in later seasons the season's own idea replaces the town and the girl.
