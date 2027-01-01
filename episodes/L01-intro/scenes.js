@@ -1,0 +1,7 @@
+import {THREE,C,lerp,ss,pop,rng,M,box,sph,cyl,grp,at,label,person,hero,mayor,mom,gramps,max,ada,folk,house,tree,lamp,bubble,cake,sandwich,toast,button,phoneBig,bike,room,PI,sc,num,jump,steps,shelter,pit,filmers,machine,core,bigBubble,suck,familyPic} from '../../props.js';
+export const ZK={};
+export const SHOTS=[
+S=>{S.town('day');const h=S.put(hero({ex:'happy'}),0,1);const P=[[folk(1),-2.1,-1.2],[folk(3),2,-1.6],[mayor(),-1.2,-3.2],[ada(),1.2,-3.4]].map(([p,x,z])=>S.put(p,x,z));S.on((t,u)=>{h.arms(-.1,u<.5?-2.7+Math.sin(t*10)*.25:-.2,-.1,.4);h.ex=u>.78?'smug':'happy';P.forEach((p,i)=>{p.g.rotation.y=u>.78?0:Math.sin(t+i);p.ex=u>.78?'shock':'happy'})});S.cams([0,1.6,7.5,0,1.5,0],[0,1.5,5.6,0,1.35,0])},
+S=>{S.town('dusk');const h=S.put(hero({ex:'happy'}),0,1.2);const big=S.put(mayor({scale:2.3}),-2.6,-2.2,.3),m=S.put(max(),2.1,-.6,-.3),g=S.put(gramps(),3.4,-1.8,-.4),a=S.put(ada(),-1.5,-.6,.3);const l=num('2,000,000',{size:.3});at(l,2.1,2.75,-.5);S.add(l);const b=button(.8);at(b,-.95,0,1.5);S.add(b);const q=label('14 RULES',{size:.55,top:1,color:'#ffd83d'});at(q,0,3.1,1);S.add(q);S.on((t,u)=>{sc(q,pop(.14,u));h.arms(u>.55?-1.3:-.1,-.1,0,.1)});S.cams([-.8,1.9,8.6,0,1.75,0],[.8,1.7,7.4,0,1.7,0])},
+S=>{S.town('dusk');const h=S.put(hero({ex:'happyc'}),0,1);S.on((t,u)=>{h.arms(-.1,u>.55?-1.35:-.2,-.1,0);h.ex=u>.5?'happy':'happyc'});S.cams([0,1.5,5.2,0,1.3,0],[0,1.45,4.2,0,1.25,0])},
+];

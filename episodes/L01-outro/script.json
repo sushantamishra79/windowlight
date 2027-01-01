@@ -1,0 +1,54 @@
+{
+ "rule": "YOUR TURN",
+ "tag": "EDUCATIONAL TOWN",
+ "mood": "tender",
+ "chapter": "Your turn",
+ "shots": [
+  {
+   "l": [
+    [
+     "n",
+     "So that's my town. Fourteen rules, and not one of them was really about the town."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Which rule would change your life the most? Tell me in the comments."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.45
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "And if you've got a stranger rule... I'll go and live in it."
+    ]
+   ],
+   "s": [
+    [
+     "whoosh",
+     0.3
+    ],
+    [
+     "ding",
+     0.8
+    ]
+   ]
+  }
+ ]
+}

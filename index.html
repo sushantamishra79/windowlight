@@ -2,7 +2,7 @@
 <span style="font:900 20px Montserrat">a</span><span style="font:800 20px Poppins">a</span>
 <script type=module>
 import {THREE,Stage,C,pop} from './lib.js';const EP=new URLSearchParams(location.search).get('ep');const {SHOTS,ZK}=await import('./episodes/'+EP+'/scenes.js');
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.NoToneMapping;
+const WD=new URLSearchParams(location.search).get('wide');const VW=WD?1920:1080,VH=WD?1080:1920;document.getElementById('c').width=VW;document.getElementById('c').height=VH;const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(VW,VH,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.NoToneMapping;
 const T=await(await fetch('build/'+EP+'/timing.json')).json();const cv=document.getElementById('c'),g=cv.getContext('2d');let S=null,K='';
 await Promise.all(['900 80px Montserrat','800 60px Poppins'].map(f=>document.fonts.load(f)));
 function wrap(ws,max){let L=[[]],w=0;const sp=g.measureText(' ').width;ws.forEach(x=>{const m=g.measureText(x).width;if(w+m>max&&L[L.length-1].length){L.push([]);w=0}L[L.length-1].push([x,m]);w+=m+sp});return[L,sp]}
@@ -11,13 +11,13 @@ function caption(l,t){ // chunks of words, weights by length
  const ch=[];let cur=[];ws.forEach((w,i)=>{cur.push(i);if(cur.length>=4||/[.?!:,]$/.test(w)||cur.map(j=>ws[j]).join(' ').length>15){ch.push(cur);cur=[]}});if(cur.length)ch.push(cur);
  for(let i=ch.length-1;i>0;i--)if(ch[i].length==1&&ch[i-1].length<4&&!/[.?!]$/.test(ws[ch[i-1].at(-1)])){ch[i-1].push(...ch[i]);ch.splice(i,1)}
  let k=ch.findIndex(c=>t<tm[c.at(-1)][1]);if(k<0)k=ch.length-1;const c=ch[k];const st=tm[c[0]][0];
- g.font='900 88px Montserrat';const[L,sp]=wrap(c.map(i=>ws[i].toUpperCase()),860);const s=.86+.14*C(0,1,(t-st)/.09);g.save();g.translate(540,1360);g.scale(s,s);g.textBaseline='middle';g.textAlign='left';g.lineJoin='round';let n=0;const dlg=l.v!='n';
+ g.font=`900 ${WD?74:88}px Montserrat`;const[L,sp]=wrap(c.map(i=>ws[i].toUpperCase()),WD?1500:860);const s=.86+.14*C(0,1,(t-st)/.09);g.save();g.translate(VW/2,WD?960:1360);g.scale(s,s);g.textBaseline='middle';g.textAlign='left';g.lineJoin='round';let n=0;const dlg=l.v!='n';
  L.forEach((ln,li)=>{const w=ln.reduce((q,x)=>q+x[1],0)+sp*(ln.length-1);let x=-w/2;const y=(li-(L.length-1)/2)*100;ln.forEach(([q,m])=>{const on=t>=tm[c[n]][0]&&t<tm[c[n]][1]+.02;n++;g.lineWidth=24;g.strokeStyle='#17112b';g.strokeText(q,x,y);g.fillStyle=on?'#ffd83d':dlg?'#a9f1ff':'#fff';g.fillText(q,x,y);x+=m+sp})});g.restore()}
-window.draw=(id,si,f)=>{const R=T[id],s=R.shots[si],k=id+'_'+si;const tt=(s.f0+f)/30,t=f/30,D=(s.f1-s.f0)/30;if(K!=k){S&&S.dispose();S=new Stage(r);S.zk=ZK[si]||1;SHOTS[si](S);K=k}
+window.draw=(id,si,f)=>{const R=T[id],s=R.shots[si],k=id+'_'+si;const tt=(s.f0+f)/30,t=f/30,D=(s.f1-s.f0)/30;if(K!=k){S&&S.dispose();S=new Stage(r);S.zk=ZK[si]||1;SHOTS[si](S);S.cam.aspect=VW/VH;K=k}
  const ab=s.l.find(l=>tt>=l.s-.02&&tt<=l.e);const talk={};if(ab)talk[ab.v]=R.env[s.f0+f]||0;S.frame(t,D,talk);g.drawImage(r.domElement,0,0);
- const v=g.createRadialGradient(540,900,700,540,960,1250);v.addColorStop(0,'rgba(20,10,40,0)');v.addColorStop(1,'rgba(20,10,40,.42)');g.fillStyle=v;g.fillRect(0,0,1080,1920);
+ const v=(WD?g.createRadialGradient(960,540,700,960,540,1250):g.createRadialGradient(540,900,700,540,960,1250));v.addColorStop(0,'rgba(20,10,40,0)');v.addColorStop(1,'rgba(20,10,40,.42)');g.fillStyle=v;g.fillRect(0,0,VW,VH);
  // rule tag
- g.textAlign='center';g.textBaseline='middle';const big=si==0&&t<D*.66;const p=big?pop(.02,t,.22)*(1-C(0,1,(t-D*.58)/(D*.08))):1;g.save();g.translate(540,big?330:165);g.scale(p,p);
+ g.textAlign='center';g.textBaseline='middle';const big=si==0&&t<D*.66;const p=big?pop(.02,t,.22)*(1-C(0,1,(t-D*.58)/(D*.08))):1;g.save();g.translate(WD?(big?370:210):540,WD?(big?300:80):(big?330:165));if(WD&&big)g.scale(.74,.74);g.scale(p,p);
  if(big){g.font='900 84px Montserrat';const[L,sp]=wrap(R.rule.split(' '),760);const h=L.length*94+50,w=Math.max(...L.map(l=>l.reduce((q,x)=>q+x[1],0)+sp*(l.length-1)))+100;g.rotate(-.025);g.fillStyle='#17112b';g.beginPath();g.roundRect(-w/2+10,-h/2+14,w,h,30);g.fill();g.fillStyle='#ffd83d';g.beginPath();g.roundRect(-w/2,-h/2,w,h,30);g.fill();g.fillStyle='#17112b';L.forEach((l,i)=>g.fillText(l.map(x=>x[0]).join(' '),0,(i-(L.length-1)/2)*94+5));
   g.font='800 40px Poppins';g.fillStyle='#e0303c';g.beginPath();{const tw=g.measureText(R.tag||'TOWN RULE #'+id).width+56;g.roundRect(-tw/2,-h/2-58,tw,70,35)};g.fill();g.fillStyle='#fff';g.fillText(R.tag||'TOWN RULE #'+id,0,-h/2-21)}
  else{g.font='800 34px Poppins';const q=R.tag||'TOWN RULE #'+id,w=g.measureText(q).width+56;g.fillStyle='rgba(23,17,43,.72)';g.beginPath();g.roundRect(-w/2,-32,w,64,32);g.fill();g.fillStyle='#ffd83d';g.fillText(q,0,3)}g.restore();

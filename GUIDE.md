@@ -48,3 +48,12 @@ This adds to the seasons above and replaces nothing in them.
 - Borrow the format only (opening line, pacing, story shape). Never copy another creator's story, script, characters, voice, logo or music, or the look of a known game, film or brand.
 - Skip trends built on real people, news, politics, shock, sexual content, dangerous challenges or mocking a group.
 - Note the trend, its sources and the date checked in the season's `why` in `seasons.json`.
+
+## Long video every 2 weeks
+One widescreen video (about 9-10 minutes) made from 14 daily reels, public on Sunday at 11:00 Budapest. Separate from the daily reels and changes nothing in them.
+- `long.json` lists the long videos made: L (L01, L02...), episodes, title, publish, video_id, status.
+- Which reels: the oldest 14 in `log.json` that are already public and not in `long.json` yet, in order. All 14 go in. Put the one with the most views first if the channel's numbers clearly show one.
+- Write a NEW opening and ending each time: `episodes/LNN-intro` and `episodes/LNN-outro` (3 shots, about 10 seconds each; L01 is the model). Set `tag` to EDUCATIONAL TOWN and `chapter` for the chapter name. Match the season's look, and hint at what links these 14 stories.
+- Preview widescreen: `WIDE=1 node prev.mjs LNN-intro`, then look at `build/LNN-intro/prevw/`. Also check each of the 14 reels this way (`python3 tts.py NNN` first). In widescreen the picture is the same height but wider. If a shot shows an empty edge, widen the set for both versions.
+- Build in the background: `./long.py LNN 001 002 ...`. It takes 1 to 1.5 hours for 14 reels, can be restarted, and ends with DONE. The file must be under 95 MB. Look at frames from the start, middle and end.
+- Title: a strong new hook, not "compilation" (max 95 characters, no #shorts). Description: 2-3 lines, then the chapters from `build/LNN/chapters.txt`, then "Animation and voices made with AI.", then hashtags.

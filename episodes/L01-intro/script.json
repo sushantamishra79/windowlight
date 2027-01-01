@@ -1,0 +1,58 @@
+{
+ "rule": "14 STRANGE RULES",
+ "tag": "EDUCATIONAL TOWN",
+ "mood": "bright",
+ "chapter": "Welcome to town",
+ "shots": [
+  {
+   "l": [
+    [
+     "n",
+     "Welcome to my town. It looks normal. It isn't."
+    ]
+   ],
+   "s": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "thud",
+     0.85
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Here are fourteen strange rules. Every one of them is hiding something true about you."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.15
+    ],
+    [
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "l": [
+    [
+     "n",
+     "Pick your favorite. I'll ask you at the end."
+    ]
+   ],
+   "s": [
+    [
+     "ding",
+     0.7
+    ]
+   ]
+  }
+ ]
+}
